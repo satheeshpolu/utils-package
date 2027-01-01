@@ -23,7 +23,19 @@ const formatDate = (_date = new Date(), _delimiter = ".") => {
   return _dateFormat + " " + _timeFormat;
 };
 
+// Format Text
+const formatText = (_text) => {
+  if (typeof _text !== "string")
+    throw new Error(`Please provide the string instead of ${_text}`);
+
+  return _text
+    .replace(/-/g, " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
 module.exports = {
   formatNumber: formatNumber,
   formatDate: formatDate,
+  formatText: formatText,
 };
