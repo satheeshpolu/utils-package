@@ -23,6 +23,7 @@ The package includes the following functions:
 | 3    | sortData(data, orderType)                         |          **_data_**: Array[] `required`<br> **_orderType_**: string`optional`           |            data = `[]` <br>orderType=`asc`            |      orderType: `des`       |
 | 4    | sortArrayOfObjectsByField(data, field, orderType) | **_data_**: Array[]`required`<br> **_field_**:object key`optional`<br> **_orderType_**: | data = `[]` <br>field=`object key`<br>orderType=`asc` |      orderType: `des`       |
 | 5    | calculateTimeDifference(diffMs)                         |          **_diffMs_**: number `required`<br>            |            NA            |      number: `>= 0`       |
+| 6    | formatText(text)                                  |                                **_text_**: string `required`                               |                          NA                           |    any string value     |
 
 ## Fundamental Functions
 
@@ -110,6 +111,19 @@ Converts a time difference in milliseconds to a human-readable object.
 >console.log(calculateTimeDifference(4500));     // Output: { duration: '0h 0m 4s', hours: 0, minutes: 0, seconds: 4 }
 >console.log(calculateTimeDifference(125000));   // Output: { duration: '0h 2m 5s', hours: 0, minutes: 2, seconds: 5 }
 >console.log(calculateTimeDifference(11742000)); // Output: { duration: '3h 15m 42s', hours: 3, minutes: 15, seconds: 42 }
+> ```
+>
+### **_6. formatText()_**:
+Replaces dashes with spaces and converts text to title case.
+> #### Usage
+>
+> Import this package at the top of the file as shown below.<br>
+> `const utilsPackage = require('@satheeshpolu/utils-package');`
+>
+> ```
+> Example(s):
+>   utilsPackage.formatText('hello-world'); // Output: 'Hello World'
+>   utilsPackage.formatText('HELLO');       // Output: 'Hello'
 > ```
 
 ### Note: This document is up-to-date, encompassing the current features, and is prepared to introduce further reusable functions in the future.

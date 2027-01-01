@@ -1,4 +1,4 @@
-const { formatNumber, formatDate } = require("../../src/formaters");
+const { formatNumber, formatDate, formatText } = require("../../src/formaters");
 
 describe("formatNumber", () => {
   it("should add leading zero for single-digit positive numbers", () => {
@@ -43,6 +43,44 @@ describe("formatDate", () => {
   it("should throw error if non-date value is passed", () => {
     expect(() => formatDate("not-a-date")).toThrow(
       "Please provide the Date instead of not-a-date"
+    );
+  });
+});
+
+describe("formatText", () => {
+  it("should replace dashes with spaces", () => {
+    expect(formatText("hello-world")).toBe("Hello World");
+  });
+
+  it("should capitalize the first letter of each word", () => {
+    expect(formatText("lorem ipsum dolor")).toBe("Lorem Ipsum Dolor");
+  });
+
+  it("should handle strings with multiple dashes", () => {
+    expect(formatText("make-ecommerce-app-fast")).toBe(
+      "Make Ecommerce App Fast"
+    );
+  });
+
+  it("should return empty string when input is empty", () => {
+    expect(formatText("")).toBe("");
+  });
+
+  it("should not alter text that is already formatted", () => {
+    expect(formatText("Already Formatted Text")).toBe("Already Formatted Text");
+  });
+
+  it("should handle single word", () => {
+    expect(formatText("hello")).toBe("Hello");
+  });
+
+  it("should capitalize a single word and lowercase the rest", () => {
+    expect(formatText("HELLO")).toBe("Hello");
+  });
+
+  it("should throw error if non-string value is passed", () => {
+    expect(() => formatText(123)).toThrow(
+      "Please provide the string instead of 123"
     );
   });
 });
